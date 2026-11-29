@@ -166,9 +166,9 @@ function positionFromScore(total){
 
   if (total >= 40) return { position: "Position 1", label: "Mutual Progress" };
 
-  if (total >= 30) return { position: "Position 2", label: "One Partner Stagnant" };
+  if (total >= 30) return { position: "Position 2", label: "One Partner Stationary" };
 
-  if (total >= 20) return { position: "Position 3", label: "Slow Divergence" };
+  if (total >= 20) return { position: "Position 3", label: "Quiet Drift" };
 
   return { position: "Position 4", label: "Active Divergence" };
 
@@ -297,7 +297,13 @@ function render(){
 
         <h1>Relationship Position Assessment</h1>
 
-        <p class="sub">Find your pattern. Get your prescription. Takes 2–3 minutes.</p>
+        <p class="sub" style="margin-bottom:8px"><strong>Find your position. See your next wise step.</strong></p>${step === 0 ? `
+
+        <p class="sub" style="margin-bottom:8px">This assessment looks at how both partners are investing in the relationship and the direction the marriage is moving.</p>
+
+        <p class="sub" style="margin-bottom:8px">The goal is not to label your marriage. It is to notice its current direction.</p>
+
+        <p class="sub"><strong>10 questions · 2–3 minutes · Free</strong></p>` : ""}
 
       </div>
 
