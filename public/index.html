@@ -374,6 +374,11 @@ function renderResult(sent){
   if (rs) rs.onclick = () => { answers.fill(null); season = null; safety = null; step = "start"; render(); };
 }
 
+/* ============ AUTO-HEIGHT for the embed on schoolofwife.com ============ */
+function postHeight(){ try { parent.postMessage({ rpa:"height", h: document.documentElement.scrollHeight }, "*"); } catch(e){} }
+if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+window.addEventListener("load", postHeight);
+
 render();
 </script>
 </body>
