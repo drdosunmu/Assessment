@@ -1,610 +1,380 @@
 <!doctype html>
-
 <html lang="en">
-
 <head>
-
   <meta charset="utf-8" />
-
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-
   <title>Relationship Position Assessment | School of Wife</title>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-
     :root{
-
-      --bg:#0b1220;
-
-      --card:#111a2e;
-
-      --text:#f5f7ff;
-
-      --muted:#c7d0ff;
-
-      --accent:#1677be;
-
-      --border:rgba(255,255,255,.12);
-
-      --danger:#ffb4a6;
-
+      --wine:#7A1F2B; --deep:#4A0C17; --cream:#FBF6EF; --paper:#FFFDF9;
+      --text:#2B2521; --muted:#6B5F58; --line:#E7DCCF; --soft:#F4EBDF;
+      --ok:#2F6B4F; --warn:#9A3B2E;
     }
-
-    body{ margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:linear-gradient(180deg,#070b14,var(--bg)); color:var(--text); }
-
-    .wrap{ max-width:760px; margin:0 auto; padding:24px 16px 56px; }
-
-    .card{ background:rgba(17,26,46,.92); border:1px solid var(--border); border-radius:14px; padding:22px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
-
-    h1{ font-size:22px; margin:0 0 8px; }
-
-    .sub{ color:var(--muted); margin:0 0 18px; line-height:1.45; }
-
-    .pill{ display:inline-block; font-size:12px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; color:var(--muted); }
-
-    .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:14px 0 0; }
-
-    .progress{ width:100%; height:10px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; }
-
-    .bar{ height:100%; width:0%; background:var(--accent); transition:width .25s ease; }
-
-    .qtitle{ font-size:18px; margin:14px 0 6px; }
-
-    .qtext{ font-size:16px; margin:0 0 12px; line-height:1.45; }
-
-    .scale{ display:grid; grid-template-columns: 1fr; gap:10px; margin:12px 0 18px; }
-
-    .opt{
-
-      display:flex; align-items:center; gap:10px;
-
-      padding:12px 12px; border:1px solid var(--border); border-radius:12px;
-
-      cursor:pointer; user-select:none;
-
-      background:rgba(255,255,255,.03);
-
-    }
-
-    .opt input{ transform:scale(1.15); }
-
-    .opt:hover{ border-color:rgba(255,255,255,.25); }
-
-    .btns{ display:flex; gap:10px; justify-content:space-between; margin-top:8px; }
-
-    button{
-
-      appearance:none; border:0; border-radius:12px; padding:12px 14px;
-
-      font-weight:600; cursor:pointer;
-
-    }
-
-    .btn{ background:var(--accent); color:white; flex:1; }
-
-    .btn.secondary{ background:rgba(255,255,255,.08); color:var(--text); flex:0 0 auto; }
-
-    .btn:disabled{ opacity:.45; cursor:not-allowed; }
-
-    .fine{ color:var(--muted); font-size:13px; line-height:1.45; margin-top:12px; }
-
+    *{ box-sizing:border-box; }
+    body{ margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--cream); color:var(--text); line-height:1.5; }
+    .wrap{ max-width:720px; margin:0 auto; padding:20px 14px 48px; }
+    .card{ background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px 22px; box-shadow:0 8px 28px rgba(74,12,23,.08); }
+    .label{ font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--wine); font-weight:600; margin:0 0 8px; }
+    h1,h2,h3{ font-family:Lora, Georgia, serif; color:var(--deep); margin:0 0 10px; line-height:1.25; }
+    h1{ font-size:28px; } h2{ font-size:22px; } h3{ font-size:18px; }
+    p{ margin:0 0 12px; }
+    .sub{ color:var(--muted); }
+    .fine{ color:var(--muted); font-size:13px; margin-top:12px; }
+    .progress{ height:8px; background:var(--soft); border-radius:999px; overflow:hidden; margin:6px 0 18px; }
+    .bar{ height:100%; background:var(--wine); transition:width .25s ease; }
+    .meta{ display:flex; justify-content:space-between; color:var(--muted); font-size:13px; }
+    .part{ font-size:13px; color:var(--wine); font-weight:600; margin:0 0 6px; }
+    .interstitial{ background:var(--soft); border-radius:12px; padding:10px 12px; margin:0 0 14px; color:var(--deep); font-weight:500; }
+    .q{ font-family:Lora, Georgia, serif; font-size:21px; color:var(--text); margin:0 0 6px; }
+    .ask{ color:var(--muted); font-size:14px; margin:0 0 14px; }
+    .opts{ display:grid; gap:10px; margin:0 0 18px; }
+    .opt{ display:block; width:100%; text-align:left; padding:13px 14px; border:1.5px solid var(--line); border-radius:12px; background:#fff; color:var(--text); font:inherit; cursor:pointer; }
+    .opt:hover{ border-color:#cdb9a6; }
+    .opt.sel{ border-color:var(--wine); background:#FBEFF0; font-weight:600; }
+    .btns{ display:flex; gap:10px; margin-top:6px; }
+    .btn{ appearance:none; border:0; border-radius:999px; padding:13px 18px; font:inherit; font-weight:600; cursor:pointer; background:var(--wine); color:#fff; flex:1; }
+    .btn.secondary{ background:var(--soft); color:var(--deep); flex:0 0 auto; }
+    .btn:disabled{ opacity:.4; cursor:not-allowed; }
+    .rxhead{ border-bottom:2px solid var(--wine); padding-bottom:10px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-end; gap:12px; }
+    .rxhead .rxmark{ font-family:Lora, Georgia, serif; font-size:34px; color:var(--wine); line-height:1; }
+    .note{ background:var(--soft); border-radius:12px; padding:12px 14px; color:var(--muted); font-size:14px; margin:0 0 16px; }
+    .dx{ font-family:Lora, Georgia, serif; font-size:22px; color:var(--deep); margin:0 0 10px; }
+    .section{ margin:18px 0 0; }
+    .section h3{ font-size:16px; text-transform:uppercase; letter-spacing:.08em; color:var(--wine); font-family:Inter, system-ui, sans-serif; }
+    .vital{ margin:0 0 10px; }
+    .vital .row{ display:flex; justify-content:space-between; font-size:14px; margin-bottom:4px; }
+    .track{ height:10px; background:var(--soft); border-radius:999px; overflow:hidden; }
+    .fill{ height:100%; background:var(--wine); }
+    .kv{ font-size:14px; color:var(--text); margin:4px 0; }
+    .alert{ border:1.5px solid var(--warn); background:#FFF4F1; border-radius:12px; padding:14px; margin:0 0 16px; }
+    .alert p{ margin:0 0 8px; }
+    .alert.gentle{ border-color:var(--line); background:var(--soft); }
+    .rxbox{ border:1.5px dashed var(--wine); border-radius:12px; padding:14px; background:#fff; }
+    .rxbox .line{ margin:0 0 8px; }
+    .rxbox b{ color:var(--wine); }
     .field{ display:grid; gap:6px; margin:12px 0; }
-
-    label{ font-size:13px; color:var(--muted); }
-
-    input[type="text"], input[type="email"]{
-
-      width:100%; padding:12px 12px; border-radius:12px;
-
-      border:1px solid var(--border); background:rgba(255,255,255,.03); color:var(--text);
-
-      outline:none;
-
-    }
-
-    input:focus{ border-color:rgba(22,119,190,.9); }
-
-    .alert{ border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05); padding:12px; border-radius:12px; margin:12px 0; color:var(--muted); }
-
-    .alert.borderline{ border-color:rgba(255,180,166,.5); color:var(--danger); }
-
-    .kpi{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:10px; }
-
-    .kpi .box{ border:1px solid var(--border); border-radius:12px; padding:12px; background:rgba(255,255,255,.03); }
-
-    .kpi .big{ font-size:20px; font-weight:700; margin-top:4px; color:var(--text); }
-
-    .footer{ margin-top:14px; font-size:12px; color:var(--muted); opacity:.9; }
-
-    a{ color:var(--muted); }
-
+    label.f{ font-size:13px; color:var(--muted); }
+    input[type=text], input[type=email]{ width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:999px; font:inherit; background:#fff; color:var(--text); }
+    input:focus{ outline:none; border-color:var(--wine); }
+    .gate{ background:var(--cream); border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:20px; }
+    .sign{ font-family:Lora, Georgia, serif; color:var(--deep); margin-top:16px; }
+    .share{ margin-top:18px; padding-top:14px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+    .linkbtn{ background:none; border:0; color:var(--wine); font:inherit; font-weight:600; text-decoration:underline; cursor:pointer; padding:0; }
+    .footer{ margin-top:14px; font-size:12px; color:var(--muted); text-align:center; }
+    a{ color:var(--wine); }
   </style>
-
 </head>
-
 <body>
-
   <div class="wrap">
-
     <div class="card" id="app"></div>
-
-    <div class="footer">
-
-      Relationship education — not therapy or a clinical diagnosis.  
-
-      Dr. Dos | School of Wife
-
-    </div>
-
+    <div class="footer">Relationship education, not therapy or a clinical diagnosis. · Dr. Dos | School of Wife</div>
   </div>
-
-
+  <iframe name="kit_frame" id="kit_frame" title="Kit submission" style="display:none"></iframe>
 
 <script>
-
-/** =========================
-
- * CONFIG
-
- * ========================= */
-
+/* ============ CONFIG ============ */
 const KIT_FORM_ACTION = "https://app.kit.com/forms/9430315/subscriptions";
+const ASSESSMENT_VERSION = "RPA_v2_2026-12-08";
+const ASSESSMENT_URL = "https://schoolofwife.com/assessment/";
+const PRIVACY_URL = "https://schoolofwife.com/privacy/";
 
-const ASSESSMENT_VERSION = "RPA_v1_2026-05-11";
-
-
-
-/** Reverse-scored questions: Q3, Q9, Q10 (0-indexed: 2, 8, 9) */
-
-const REVERSE_INDEXES = new Set([2, 8, 9]);
-
-
-
-/** Score cutoffs */
-
-function positionFromScore(total){
-
-  if (total >= 40) return { position: "Position 1", label: "Mutual Progress" };
-
-  if (total >= 30) return { position: "Position 2", label: "One Partner Stationary" };
-
-  if (total >= 20) return { position: "Position 3", label: "Quiet Drift" };
-
-  return { position: "Position 4", label: "Active Divergence" };
-
-}
-
-
-
-/** Borderline windows: 39–40, 29–30, 19–20 */
-
-function isBorderline(total){
-
-  return (total === 39 || total === 40 || total === 29 || total === 30 || total === 19 || total === 20);
-
-}
-
-
-
-/** Questions */
-
-const QUESTIONS = [
-
-  { key:"q1", title:"Reciprocity", text:"When I reach for connection (conversation, affection, quality time), my partner usually responds in some way." },
-
-  { key:"q2", title:"Initiation", text:"My partner initiates connection sometimes — not only me." },
-
-  { key:"q3", title:"Emotional workload", text:"I feel I’m carrying most of the emotional work in our relationship.", reverse:true },
-
-  { key:"q4", title:"Repair", text:"After tension or conflict, we usually repair and reconnect within a few days." },
-
-  { key:"q5", title:"Mutual communication", text:"Our communication feels mutual — not one-sided." },
-
-  { key:"q6", title:"Emotional safety", text:"I feel emotionally safe expressing needs or disappointment without it becoming a bigger problem." },
-
-  { key:"q7", title:"Shared life", text:"We make plans together (small or big) and follow through more often than not." },
-
-  { key:"q8", title:"Shared enjoyment", text:"We still have moments of warmth, laughter, or ease — even if things aren’t perfect." },
-
-  { key:"q9", title:"Drift signal", text:"I often feel like I’m pursuing while my partner is pulling away or disengaging.", reverse:true },
-
-  { key:"q10", title:"Outside pull", text:"Something outside the relationship consistently gets prioritized over us (work, screens, another attachment, etc.).", reverse:true }
-
-];
-
-
-
+/* ============ CONTENT ============ */
 const SCALE = [
-
-  { v:1, label:"Strongly Disagree" },
-
-  { v:2, label:"Disagree" },
-
-  { v:3, label:"Neutral" },
-
-  { v:4, label:"Agree" },
-
-  { v:5, label:"Strongly Agree" }
-
+  { v:1, label:"Rarely" }, { v:2, label:"Sometimes" }, { v:3, label:"Often" }, { v:4, label:"Almost always" }
 ];
+const QUESTIONS = [
+  { part:"Part 1 · The system", text:"I'm the one who notices everything that needs doing." },
+  { part:"Part 1 · The system", text:"There are things my partner takes care of completely, without me having to remind or follow up." },
+  { part:"Part 1 · The system", text:"We talk things through before making big decisions." },
+  { part:"Part 2 · The connection", text:"When I try to connect with my partner, they meet me there." },
+  { part:"Part 2 · The connection", text:"When there's tension between us, we get back to good within a day or two." },
+  { part:"Part 2 · The connection", text:"We still laugh together." },
+  { part:"Part 3 · The room", text:"I still have room to grow, not just keep everything running." },
+  { part:"Part 3 · The room", text:"We talk about what we want for our future, not just what needs to get done this week." },
+  { part:"Part 3 · The room", text:"My partner actively supports my goals." },
+  { part:"Part 4 · You", text:"At the end of the day, I still have some energy left for myself." },
+  { part:"Part 5 · The direction", text:"I'm putting effort into making our marriage better, not just keeping it running.", interstitial:"Two-thirds done. Now, which way are you moving?" },
+  { part:"Part 5 · The direction", text:"My partner is putting effort into making our marriage better, too." },
+  { part:"Part 5 · The direction", text:"These days, we feel close." },
+  { part:"Part 5 · The direction", text:"When we disagree, things get hurtful or we shut each other out." },
+  { part:"Part 5 · The direction", text:"It feels like one of us is planning a future without the other." }
+];
+const SEASONS = [
+  { label:"Newly married", tweak:"" },
+  { label:"Raising young children", tweak:"After bedtime." },
+  { label:"A demanding point in my career, or a big change", tweak:"Put it in the calendar like a meeting." },
+  { label:"Raising teenagers or preparing children to leave home", tweak:"" },
+  { label:"Caring for an aging parent", tweak:"On your lightest day." },
+  { label:"Empty nest", tweak:"" },
+  { label:"Spending a lot of time apart from my partner", tweak:"By video counts." },
+  { label:"Rebuilding after a difficult year", tweak:"" },
+  { label:"None of these quite fits", tweak:"" }
+];
+const SAFETY_OPTS = ["Yes", "No", "I'm not sure", "Prefer not to answer"];
 
-
-
-/** =========================
-
- * STATE
-
- * ========================= */
-
-let step = 0; // 0..9 questions, 10 = email gate, 11 = done
-
-const answers = Array(QUESTIONS.length).fill(null);
-
-
-
-/** =========================
-
- * HELPERS
-
- * ========================= */
-
-/** Kit custom field key for each answer, e.g. "q1_reciprocity", "q10_outside_pull" */
-function answerFieldKey(q, i){ return `q${i+1}_` + q.title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); }
-
-function reverseScore(v){ return 6 - v; } // 1->5,2->4,3->3,4->2,5->1
-
-
-
-function computeTotal(){
-
-  let total = 0;
-
-  for (let i=0;i<answers.length;i++){
-
-    const v = answers[i];
-
-    if (v == null) return null;
-
-    total += REVERSE_INDEXES.has(i) ? reverseScore(v) : v;
-
+const LOCATION_LINES = {
+  "Functional stage": "Function causes friction. Right now the systems aren't carrying the load, so you are. That's not a character flaw. It's a design gap.",
+  "Nourishing stage": "The house runs. The connection is running on empty. You've built a partnership in logistics. Now it needs feeding.",
+  "Flourishing stage": "It runs. It feeds you. Now it needs room: for you to grow, and for a future you both want.",
+  "Flourishing": "Function, nourishment and room to grow. All three. Your work now is protecting it as the seasons change."
+};
+const DIRECTIONS = {
+  1: { name:"Mutual Progress", line:"You're both investing. You're moving the same way. That isn't luck. It's design." },
+  2: { name:"One Partner Stationary", line:"There's an investment gap. One of you is carrying most of the effort. That's a pattern, not a verdict, and patterns can be redesigned." },
+  3: { name:"Quiet Drift", line:"Nobody left. Nobody's fighting. But the reaching has slowed, or it isn't landing. Drift doesn't announce itself." },
+  4: { name:"Active Divergence", line:"You're pulling in different directions, and the friction shows it. This is beyond a tip. It calls for real support." }
+};
+const WORKING = {
+  system: "Function: Your systems. The house runs, and that buys you energy for everything else.",
+  connection: "Nourish: Your connection. You still turn toward each other. Protect that.",
+  room: "Flourish: Your shared future. It's the hardest thing to rebuild, and you already have it."
+};
+// RX[level][position] = [rx, dose, lowTankDose]; level: F = Functional, N = Nourishing, L = Flourishing stage or Flourishing
+const RX = {
+  F: {
+    1:["Don't demand responsibility. Design ownership: decide whose department each area of home is, from noticing to finishing.","One 30-minute conversation this week.","15 minutes. Name just one area."],
+    2:["Hand over one area whole. Don't just divide the doing. Divide the noticing.","Pick it tonight. Hand it over this week.","Hand over the smallest area this week."],
+    3:["Start a weekly check-in on the week ahead.","20 minutes, same time each week, for 4 weeks.","10 minutes, same time each week."],
+    4:["Call a truce on one area of logistics, and get outside support.","One area, this week. One call to a professional.","One call to a professional. The rest can wait."]
+  },
+  N: {
+    1:["Protect one small ritual that belongs to just the two of you.","10 minutes counts. Daily or weekly.","5 minutes counts."],
+    2:["Make one clear, specific invitation instead of carrying the connection alone.","Once this week. Then notice what comes back.","One small invitation. A text counts."],
+    3:["Do one new thing together.","Once this month. New beats nice.","Something new and small: a new route, a new café."],
+    4:["Agree how you'll pause and come back after conflict, before working on closeness.","One conversation, on a calm day.","Agree on one pause word. That's all."]
+  },
+  L: {
+    1:["Write down the future you're building, and one thing each of you wants for yourself in it.","One evening. One page.","Ten minutes. Three lines."],
+    2:["Ask your partner what they want for the next season, and listen past logistics.","Once this week. Ask, then listen.","One question. Then listen."],
+    3:["Pick one shared goal for the next 90 days.","Choose it this week. Check in monthly.","Choose a small goal. Check in once."],
+    4:["Name what each of you wants next, with a professional to help you hear each other.","Book the first session this month.","Book the first session. Support comes first."]
   }
+};
+const HOTLINE_HTML = `National Domestic Violence Hotline: call <b>1-800-799-7233</b>, text <b>START</b> to <b>88788</b>, or chat at <a href="https://www.thehotline.org" target="_blank" rel="noopener">thehotline.org</a>. If you're in danger right now, call <b>911</b>. If someone may check your phone, email or browser, use a device they can't access.`;
 
-  return total;
-
+/* ============ SCORING (pure) ============ */
+/*SCORING-START*/
+function avg(a){ return a.reduce((s,x)=>s+x,0)/a.length; }
+function pct(a){ return Math.round((avg(a)-1)/3*100); }
+function score(ans){ // ans: 15 values 1..4 (raw)
+  const adj = ans.slice(); adj[0] = 5 - ans[0];           // only Q1 reverse-scored
+  const sys = adj.slice(0,3), con = adj.slice(3,6), room = adj.slice(6,9);
+  const weak = a => avg(a) < 2.5;
+  let location;
+  if (weak(sys)) location = "Functional stage";
+  else if (weak(con)) location = "Nourishing stage";
+  else if (weak(room)) location = "Flourishing stage";
+  else location = "Flourishing";
+  const me = ans[10], partner = ans[11], close = ans[12], hurt = ans[13], separate = ans[14];
+  let position;
+  if (separate >= 3 || (hurt >= 3 && close <= 2)) position = 4;
+  else if ((me >= 3 && partner <= 2) || (partner >= 3 && me <= 2)) position = 2;
+  else if (me >= 3 && partner >= 3 && close >= 3) position = 1;
+  else position = 3;
+  const tankV = ans[9];
+  const tank = tankV === 4 ? "full" : tankV === 3 ? "steady" : "running low";
+  const vit = { system: pct(sys), connection: pct(con), room: pct(room) };
+  const strongest = Object.keys(vit).reduce((a,b) => vit[b] > vit[a] ? b : a, "system");
+  const levelKey = location.startsWith("Functional") ? "F" : location.startsWith("Nourishing") ? "N" : "L";
+  const [rx, dose, lowDose] = RX[levelKey][position];
+  return { location, position, tank, vit, strongest, rx, dose: tank === "running low" ? lowDose : dose };
 }
+/*SCORING-END*/
 
+/* ============ STATE ============ */
+const N = QUESTIONS.length;              // 15 scored
+const answers = Array(N).fill(null);
+let season = null, safety = null;
+let step = "start";                      // "start" | 0..14 | "season" | "safety" | "result" | "sent"
+let firstName = "";
 
+/* ============ HELPERS ============ */
+const app = () => document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const lower = v => SCALE.find(s => s.v === v).label.toLowerCase();
+function totalSteps(){ return N + 2; }
+function stepIndex(){ return typeof step === "number" ? step : step === "season" ? N : step === "safety" ? N + 1 : totalSteps(); }
+function head(){
+  const i = stepIndex(), pctDone = Math.round(i / totalSteps() * 100);
+  const label = typeof step === "number" ? `${step + 1} of ${N}` : "Two quick ones";
+  return `<p class="label">Relationship Position Assessment</p>
+    <div class="meta"><span>${label}</span><span>About 4 minutes</span></div>
+    <div class="progress"><div class="bar" style="width:${pctDone}%"></div></div>`;
+}
+function doseWithSeason(dose){
+  const t = season != null ? SEASONS[season].tweak : "";
+  return t ? `${dose} ${t}` : dose;
+}
+function reviewDate(){
+  const d = new Date(); d.setDate(d.getDate() + 30);
+  return d.toLocaleDateString("en-US", { month:"long", day:"numeric", year:"numeric" });
+}
+function scrollTop(){ try { window.scrollTo({ top:0, behavior:"smooth" }); parent && parent !== window && parent.postMessage({ rpa:"scrollTop" }, "*"); } catch(e){} }
 
+/* ============ SCREENS ============ */
 function render(){
-
-  const app = document.getElementById("app");
-
-  const totalQuestions = QUESTIONS.length;
-
-  const currentIndex = Math.min(step, totalQuestions); // questions answered so far
-
-  const progressPct = Math.round((currentIndex / totalQuestions) * 100);
-
-  const stepLabel = step < totalQuestions ? `Question ${step + 1} of ${totalQuestions}` : "Final step";
-
-
-
-  const header = `
-
-    <div class="row">
-
-      <div>
-
-        <h1>Relationship Position Assessment</h1>
-
-        <p class="sub" style="margin-bottom:8px"><strong>Find your position. See your next wise step.</strong></p>${step === 0 ? `
-
-        <p class="sub" style="margin-bottom:8px">This assessment looks at how both partners are investing in the relationship and the direction the marriage is moving.</p>
-
-        <p class="sub" style="margin-bottom:8px">The goal is not to label your marriage. It is to notice its current direction.</p>
-
-        <p class="sub"><strong>10 questions · 2–3 minutes · Free</strong></p>` : ""}
-
-      </div>
-
-      <div class="pill">${stepLabel}</div>
-
-    </div>
-
-    <div class="progress" aria-label="Progress">
-
-      <div class="bar" style="width:${progressPct}%"></div>
-
-    </div>
-
-  `;
-
-
-
-  if (step < QUESTIONS.length){
-
-    const q = QUESTIONS[step];
-
-    const selected = answers[step];
-
-
-
-    const opts = SCALE.map(o => `
-
-      <label class="opt">
-
-        <input type="radio" name="scale" value="${o.v}" ${selected===o.v ? "checked":""} />
-
-        <div><strong>${o.v}</strong> — ${o.label}</div>
-
-      </label>
-
-    `).join("");
-
-
-
-    const reverseNote = q.reverse
-
-      ? `<div class="alert">Note: This item is reverse-scored behind the scenes (you don’t need to do anything).</div>`
-
-      : "";
-
-
-
-    app.innerHTML = `
-
-      ${header}
-
-      <div class="qtitle">Q${step+1}. ${q.title}</div>
-
-      <div class="qtext">${q.text}</div>
-
-
-      <div class="scale">${opts}</div>
-
-      <div class="btns">
-
-        <button class="btn secondary" id="backBtn" ${step===0 ? "disabled":""}>Back</button>
-
-        <button class="btn" id="nextBtn" ${selected==null ? "disabled":""}>Next</button>
-
-      </div>
-
-      <div class="fine">
-
-        Score each statement from 1 (Strongly Disagree) to 5 (Strongly Agree).
-
-      </div>
-
-    `;
-
-
-
-    // handlers
-
-    app.querySelectorAll('input[name="scale"]').forEach(r => {
-
-      r.addEventListener("change", (e) => {
-
-        answers[step] = Number(e.target.value);
-
-        render();
-
-      });
-
-    });
-
-
-
-    document.getElementById("backBtn").addEventListener("click", () => { if (step>0){ step--; render(); } });
-
-    document.getElementById("nextBtn").addEventListener("click", () => { if (answers[step]!=null){ step++; render(); } });
-
-
-
-    return;
-
-  }
-
-
-
-  // Email gate
-
-  if (step === QUESTIONS.length){
-
-    const total = computeTotal();
-
-    if (total == null){
-
-      step = 0; render(); return;
-
-    }
-
-    const pos = positionFromScore(total);
-
-    const borderline = isBorderline(total);
-
-
-
-    app.innerHTML = `
-
-      ${header}
-
-      <div class="qtitle">Almost done</div>
-
-      <p class="sub">Enter your email and I’ll send your Position + next-step prescription.</p>
-
-
-
-      <div class="kpi">
-
-        <div class="box">
-
-          <div class="pill">Your score</div>
-
-          <div class="big">${total} / 50</div>
-
-        </div>
-
-        <div class="box">
-
-          <div class="pill">Your Position</div>
-
-          <div class="big">${pos.position}</div>
-
-          <div style="color:var(--muted); margin-top:4px;">${pos.label}</div>
-
-        </div>
-
-      </div>
-
-
-
-      ${borderline ? `
-
-        <div class="alert borderline">
-
-          Borderline note: you’re right on a boundary. In your results email, use the “diagnosis” descriptions to choose the Position that best matches your lived reality this month.
-
-        </div>
-
-      ` : ""}
-
-
-
-      <form id="kitForm" method="post" action="${KIT_FORM_ACTION}">
-
-        <div class="field">
-
-          <label for="email">Email Address (required)</label>
-
-          <input id="email" name="email_address" type="email" required placeholder="you@example.com" />
-
-        </div>
-
-        <div class="field">
-
-          <label for="fname">First Name (optional)</label>
-
-          <input id="fname" name="fields[first_name]" type="text" placeholder="First name" />
-
-        </div>
-
-
-
-        <!-- Hidden computed fields -->
-
-        <input type="hidden" name="fields[position]" id="positionField" value="${pos.position}" />
-
-        <input type="hidden" name="fields[score]" id="scoreField" value="${total}" />
-
-        <input type="hidden" name="fields[assessment_version]" id="versionField" value="${ASSESSMENT_VERSION}" />
-
-        <!-- Raw answers (1-5, before reverse scoring), one Kit custom field per question -->
-        ${QUESTIONS.map((qq, i) => `<input type="hidden" name="fields[${answerFieldKey(qq, i)}]" value="${answers[i]}" />`).join("")}
-
-
-
-        <div class="btns">
-
-          <button class="btn secondary" type="button" id="backBtn">Back</button>
-
-          <button class="btn" type="submit" id="submitBtn">Email me my results</button>
-
-        </div>
-
-
-
-        <div class="fine">
-
-          By submitting, you’ll receive your results email and occasional School of Wife emails. Your answers and result are stored with your email so we can send them. <a href="https://schoolofwife.com/privacy/" target="_blank" rel="noopener">Privacy policy</a>. Unsubscribe anytime.
-
-        </div>
-
-      </form>
-
-    `;
-
-
-
-    document.getElementById("backBtn").addEventListener("click", () => { step = QUESTIONS.length - 1; render(); });
-
-
-
-    // Optional: intercept submit to show a confirmation screen immediately.
-
-    // Note: Kit may redirect based on your Kit form settings. This just improves UX.
-
-    document.getElementById("kitForm").addEventListener("submit", () => {
-
-      // Let the browser submit normally to Kit.
-
-      // If you prefer AJAX submit, we can switch to fetch() later.
-
-      step = QUESTIONS.length + 1;
-
-      setTimeout(render, 50);
-
-    });
-
-
-
-    return;
-
-  }
-
-
-
-  // Done screen (shown briefly if submit intercept runs)
-
-  if (step === QUESTIONS.length + 1){
-
-    app.innerHTML = `
-
-      ${header}
-
-      <div class="qtitle">Success — check your email</div>
-
-      <p class="sub">
-
-        Your results are on the way. If you don’t see them in a couple minutes, check Promotions/Spam.
-
-      </p>
-
-      <div class="alert">
-
-        While you wait, you can close this page — your results will arrive by email.
-
-      </div>
-
-      <div class="btns">
-
-        <button class="btn secondary" id="restartBtn">Start over</button>
-
-      </div>
-
-    `;
-
-    document.getElementById("restartBtn").addEventListener("click", () => {
-
-      for (let i=0;i<answers.length;i++) answers[i]=null;
-
-      step = 0;
-
-      render();
-
-    });
-
-  }
-
+  if (step === "start") return renderStart();
+  if (typeof step === "number") return renderQuestion();
+  if (step === "season") return renderChoice("season");
+  if (step === "safety") return renderChoice("safety");
+  if (step === "result") return renderResult(false);
+  if (step === "sent") return renderResult(true);
 }
 
+function renderStart(){
+  app().innerHTML = `
+    <p class="label">Relationship Position Assessment</p>
+    <h1>Find your position. See your next wise step.</h1>
+    <p class="sub">Fifteen questions, plus two quick ones at the end. About four minutes. A Relationship Prescription from Dr. Dos: where your marriage stands, which way it's moving, and the one step that matters most right now.</p>
+    <p>Not a test. A reading. Marriage isn't a talent. It's a skill. Every skill starts with knowing where you are.</p>
+    <div class="btns"><button class="btn" id="go">Start my check-up</button></div>
+    <p class="fine" style="text-align:center">Free · Private · About 4 minutes</p>`;
+  document.getElementById("go").onclick = () => { step = 0; render(); scrollTop(); };
+}
 
+function renderQuestion(){
+  const q = QUESTIONS[step], sel = answers[step];
+  app().innerHTML = `${head()}
+    ${q.interstitial ? `<div class="interstitial">${q.interstitial}</div>` : ""}
+    <p class="part">${q.part}</p>
+    <p class="q">${q.text}</p>
+    <p class="ask">How often is this true right now?</p>
+    <div class="opts">${SCALE.map(o => `<button class="opt ${sel===o.v?"sel":""}" data-v="${o.v}">${o.label}</button>`).join("")}</div>
+    <div class="btns"><button class="btn secondary" id="back">Back</button></div>`;
+  app().querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    answers[step] = Number(b.dataset.v);
+    step = step + 1 < N ? step + 1 : "season";
+    render();
+  });
+  document.getElementById("back").onclick = () => { step = step === 0 ? "start" : step - 1; render(); };
+}
+
+function renderChoice(kind){
+  const isSeason = kind === "season";
+  const opts = isSeason ? SEASONS.map(s => s.label) : SAFETY_OPTS;
+  const sel = isSeason ? season : safety;
+  app().innerHTML = `${head()}
+    <p class="part">Two quick ones</p>
+    ${isSeason
+      ? `<p class="q">Which of these is affecting your marriage most right now?</p><p class="ask">Pick one.</p>`
+      : `<p class="ask">One private question. Your answer is never saved.</p><p class="q">Do you ever feel afraid of your partner, or unsafe at home?</p>`}
+    <div class="opts">${opts.map((o,i) => `<button class="opt ${sel===i?"sel":""}" data-i="${i}">${esc(o)}</button>`).join("")}</div>
+    <div class="btns"><button class="btn secondary" id="back">Back</button></div>`;
+  app().querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.i);
+    if (isSeason){ season = i; step = "safety"; } else { safety = i; step = "result"; scrollTop(); }
+    render();
+  });
+  document.getElementById("back").onclick = () => { step = isSeason ? N - 1 : "season"; render(); };
+}
+
+function renderResult(sent){
+  const r = score(answers);
+  const dir = DIRECTIONS[r.position];
+  const unsafe = safety === 0;                    // Yes
+  const unsure = safety === 2 || safety === 3;    // Not sure / Prefer not
+  const working = WORKING[r.strongest];
+  const [wLabel, ...wRest] = working.split(": ");
+  const dose = doseWithSeason(r.dose);
+
+  const safetyBlock = unsafe ? `
+    <div class="alert"><p><b>Thank you for answering honestly.</b> Your safety comes first, and you don't have to figure this out alone.</p><p>${HOTLINE_HTML}</p><p>Your reading is below; it's education, and it doesn't replace support.</p></div>`
+    : unsure ? `<div class="alert gentle"><p>If home ever feels unsafe, support is available any time.</p><p>${HOTLINE_HTML}</p></div>` : "";
+
+  const adNote = (r.position === 4 && !unsafe) ? `
+    <div class="alert"><p><b>Start here, with you.</b> You and your partner are pulling in different directions, and that is exhausting. You can't choose your partner's direction. You can choose yours. That isn't blame. It's agency.</p>
+    <p>Two honest questions: Is it safe for you to change direction? And are you willing? If the first answer is no, start with support, not strategy:</p><p>${HOTLINE_HTML}</p></div>` : "";
+
+  const vitals = [["Function","system"],["Nourish","connection"],["Flourish","room"]].map(([n,k]) => `
+    <div class="vital"><div class="row"><span>${n}</span><span>${r.vit[k]}%</span></div><div class="track"><div class="fill" style="width:${Math.max(3,r.vit[k])}%"></div></div></div>`).join("");
+
+  const reading = `
+    <div class="rxhead"><div><p class="label" style="margin:0">Dr. Dos | School of Wife</p><h2 style="margin:4px 0 0">Your Relationship Prescription</h2></div><div class="rxmark">℞</div></div>
+    <p class="note">This is a reading, not a verdict. It's a picture of how you're experiencing your marriage right now: where it stands and which way it's moving. Your stage names your next area of work, not a grade. It is not a diagnosis of your marriage.</p>
+    ${safetyBlock}
+    <p class="label">Dx</p>
+    <p class="dx">${r.location} · ${dir.name}</p>
+    <p>${LOCATION_LINES[r.location]}</p>
+    <p>${dir.line}</p>
+    ${adNote}
+    <div class="section"><h3>Vitals</h3>${vitals}
+      <p class="kv">Effort: you, ${lower(answers[10])} · your partner, ${lower(answers[11])}</p>
+      <p class="kv">Your tank: ${r.tank}</p></div>
+    <div class="section"><h3>What's working</h3><p><b>${wLabel}:</b> ${wRest.join(": ")}</p></div>`;
+
+  const lowTank = r.tank === "running low" ? `<p class="fine"><b>Low tank:</b> Your tank is low, so your dose is smaller. A woman running on empty can't redesign anything. Refill first, then build.</p>` : "";
+
+  const rxFull = `
+    <div class="section"><h3>Your prescription</h3>
+      <div class="rxbox">
+        <p class="line"><b>Rx:</b> ${r.rx}</p>
+        <p class="line"><b>Dose:</b> ${dose}</p>
+        <p class="line" style="margin:0"><b>Review:</b> Retake in 30 days (around ${reviewDate()}). Your latest result replaces this one.</p>
+      </div>${lowTank}
+      <p class="sign">Marriage isn't a talent. It's a skill. And skills can be learned.<br>Dr. Dos 🩺</p></div>`;
+
+  const share = `<div class="share">Know a woman who'd want this check-up? <button class="linkbtn" id="shareBtn">Send it to her.</button> <span id="shareMsg"></span></div>`;
+
+  let tail;
+  if (unsafe){
+    tail = `<div class="btns" style="margin-top:18px"><button class="btn secondary" id="restart">Start over</button></div>`;
+  } else if (sent){
+    tail = `${rxFull}
+      <div class="note" style="margin-top:16px">A copy of your prescription is on its way to your inbox${firstName ? `, ${esc(firstName)}` : ""}. If you don't see it in a few minutes, check Promotions or Spam.</div>
+      ${share}`;
+  } else {
+    tail = `
+      <div class="gate" id="gate">
+        <h3>Your prescription is ready.</h3>
+        <p class="sub" style="margin-bottom:6px">Get your Rx, your dose and your review date. Free, in your inbox now.</p>
+        <form id="kitForm" method="post" action="${KIT_FORM_ACTION}" target="kit_frame">
+          <div class="field"><label class="f" for="fname">First name</label><input id="fname" name="fields[first_name]" type="text" required autocomplete="given-name" /></div>
+          <div class="field"><label class="f" for="email">Email</label><input id="email" name="email_address" type="email" required autocomplete="email" /></div>
+          <input type="hidden" name="fields[position]" value="Position ${r.position}" />
+          <input type="hidden" name="fields[assessment_version]" value="${ASSESSMENT_VERSION}" />
+          <input type="hidden" name="fields[location]" value="${r.location}" />
+          <input type="hidden" name="fields[system_pct]" value="${r.vit.system}" />
+          <input type="hidden" name="fields[connection_pct]" value="${r.vit.connection}" />
+          <input type="hidden" name="fields[room_pct]" value="${r.vit.room}" />
+          <input type="hidden" name="fields[tank]" value="${r.tank}" />
+          <input type="hidden" name="fields[season]" value="${esc(SEASONS[season].label)}" />
+          <input type="hidden" name="fields[effort_me]" value="${lower(answers[10])}" />
+          <input type="hidden" name="fields[effort_partner]" value="${lower(answers[11])}" />
+          <input type="hidden" name="fields[closeness]" value="${lower(answers[12])}" />
+          <input type="hidden" name="fields[rx]" value="${esc(r.rx)}" />
+          <input type="hidden" name="fields[dose]" value="${esc(dose)}" />
+          <input type="hidden" name="fields[rpa2_answers]" value="${answers.join(",")}" />
+          <div class="btns"><button class="btn" type="submit">Send my prescription</button></div>
+          <p class="fine">By submitting, you'll receive your prescription and occasional School of Wife emails. Your answers and result are stored with your email so we can send them. <a href="${PRIVACY_URL}" target="_blank" rel="noopener">Privacy policy</a>. Unsubscribe anytime.</p>
+        </form>
+      </div>
+      ${share}`;
+  }
+
+  app().innerHTML = reading + tail;
+
+  const form = document.getElementById("kitForm");
+  if (form) form.addEventListener("submit", () => {
+    firstName = document.getElementById("fname").value.trim();
+    setTimeout(() => { step = "sent"; render(); scrollTop(); }, 150);
+  });
+  const sb = document.getElementById("shareBtn");
+  if (sb) sb.onclick = async () => {
+    const text = "I took a 4-minute marriage check-up from Dr. Dos and thought of you.";
+    try {
+      if (navigator.share) { await navigator.share({ title:"Relationship Position Assessment", text, url: ASSESSMENT_URL }); return; }
+      await navigator.clipboard.writeText(`${text} ${ASSESSMENT_URL}`);
+      document.getElementById("shareMsg").textContent = "Link copied.";
+    } catch(e){ document.getElementById("shareMsg").textContent = ASSESSMENT_URL; }
+  };
+  const rs = document.getElementById("restart");
+  if (rs) rs.onclick = () => { answers.fill(null); season = null; safety = null; step = "start"; render(); };
+}
 
 render();
-
 </script>
-
 </body>
-
 </html>
